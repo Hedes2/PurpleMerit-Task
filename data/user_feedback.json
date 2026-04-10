@@ -1,0 +1,284 @@
+{
+    "feedback": [
+        {
+            "id": 1,
+            "timestamp": "2026-03-28T09:00:00Z",
+            "source": "app_store",
+            "sentiment": "positive",
+            "text": "Smart Collections is a brilliant feature! Finally some real AI in project management."
+        },
+        {
+            "id": 2,
+            "timestamp": "2026-03-29T10:15:00Z",
+            "source": "twitter",
+            "sentiment": "positive",
+            "text": "PurpleMerit nailed it with Smart Collections. Super smooth experience."
+        },
+        {
+            "id": 3,
+            "timestamp": "2026-03-30T08:30:00Z",
+            "source": "in_app",
+            "sentiment": "positive",
+            "text": "Collections auto-sorted everything perfectly on day one. Impressed!"
+        },
+        {
+            "id": 4,
+            "timestamp": "2026-03-31T11:00:00Z",
+            "source": "support",
+            "sentiment": "neutral",
+            "text": "Feature looks promising but I noticed a brief lag when loading large collections."
+        },
+        {
+            "id": 5,
+            "timestamp": "2026-04-01T07:45:00Z",
+            "source": "support",
+            "sentiment": "negative",
+            "text": "App crashed 3 times this morning. Never had issues before the update. Very frustrated."
+        },
+        {
+            "id": 6,
+            "timestamp": "2026-04-01T09:20:00Z",
+            "source": "twitter",
+            "sentiment": "negative",
+            "text": "PurpleMerit update just bricked my workflow. Can't even open the app without it freezing."
+        },
+        {
+            "id": 7,
+            "timestamp": "2026-04-01T12:30:00Z",
+            "source": "app_store",
+            "sentiment": "negative",
+            "text": "DO NOT UPDATE. App is completely broken. Crashes on every screen. Was 5 stars, now 1."
+        },
+        {
+            "id": 8,
+            "timestamp": "2026-04-01T15:00:00Z",
+            "source": "support",
+            "sentiment": "negative",
+            "text": "Our entire team of 25 is locked out. App won't sync. This is costing us real money."
+        },
+        {
+            "id": 9,
+            "timestamp": "2026-04-02T08:00:00Z",
+            "source": "twitter",
+            "sentiment": "negative",
+            "text": "Absolute disaster from @PurpleMerit. Lost 2 days of work because of this broken update."
+        },
+        {
+            "id": 10,
+            "timestamp": "2026-04-02T10:45:00Z",
+            "source": "support",
+            "sentiment": "negative",
+            "text": "Payment processing is failing. Trying to renew our enterprise subscription and getting 500 errors."
+        },
+        {
+            "id": 11,
+            "timestamp": "2026-04-02T13:20:00Z",
+            "source": "app_store",
+            "sentiment": "negative",
+            "text": "Uninstalling. App has become unusable since the Smart Collections update. 1 star."
+        },
+        {
+            "id": 12,
+            "timestamp": "2026-04-02T16:00:00Z",
+            "source": "in_app",
+            "sentiment": "negative",
+            "text": "Collections deleted my project data. 6 months of work gone. I'm devastated."
+        },
+        {
+            "id": 13,
+            "timestamp": "2026-04-03T07:30:00Z",
+            "source": "twitter",
+            "sentiment": "negative",
+            "text": "#PurpleMerit is trending for all the wrong reasons. Roll this update back NOW."
+        },
+        {
+            "id": 14,
+            "timestamp": "2026-04-03T09:50:00Z",
+            "source": "support",
+            "sentiment": "negative",
+            "text": "Third day of crashes. Support keeps telling me to clear cache. That doesn't work."
+        },
+        {
+            "id": 15,
+            "timestamp": "2026-04-03T12:15:00Z",
+            "source": "app_store",
+            "sentiment": "negative",
+            "text": "I'm switching to a competitor. PurpleMerit clearly doesn't test their releases."
+        },
+        {
+            "id": 16,
+            "timestamp": "2026-04-03T14:40:00Z",
+            "source": "support",
+            "sentiment": "negative",
+            "text": "Enterprise API returning 500 errors constantly. Our automated pipelines are broken."
+        },
+        {
+            "id": 17,
+            "timestamp": "2026-04-04T08:10:00Z",
+            "source": "twitter",
+            "sentiment": "negative",
+            "text": "Day 4 of PurpleMerit being broken. No official statement. No ETA. Terrible communication."
+        },
+        {
+            "id": 18,
+            "timestamp": "2026-04-04T11:00:00Z",
+            "source": "in_app",
+            "sentiment": "negative",
+            "text": "App is so slow it's unusable. 15-20 seconds to load any page. I timed it."
+        },
+        {
+            "id": 19,
+            "timestamp": "2026-04-04T14:30:00Z",
+            "source": "support",
+            "sentiment": "negative",
+            "text": "Requesting full refund. This product is broken beyond repair at this point."
+        },
+        {
+            "id": 20,
+            "timestamp": "2026-04-04T17:00:00Z",
+            "source": "app_store",
+            "sentiment": "negative",
+            "text": "Dropped from 4.8 to 2.1 stars in a week. PurpleMerit needs to roll back immediately."
+        },
+        {
+            "id": 21,
+            "timestamp": "2026-04-05T07:20:00Z",
+            "source": "twitter",
+            "sentiment": "negative",
+            "text": "My company is evaluating alternatives to PurpleMerit because of this fiasco."
+        },
+        {
+            "id": 22,
+            "timestamp": "2026-04-05T10:00:00Z",
+            "source": "support",
+            "sentiment": "negative",
+            "text": "Data corruption in Smart Collections. Files are showing up in wrong projects. Critical bug."
+        },
+        {
+            "id": 23,
+            "timestamp": "2026-04-05T13:15:00Z",
+            "source": "in_app",
+            "sentiment": "neutral",
+            "text": "Heard they're working on a fix. Hope it comes soon because I genuinely like this product."
+        },
+        {
+            "id": 24,
+            "timestamp": "2026-04-05T16:45:00Z",
+            "source": "support",
+            "sentiment": "negative",
+            "text": "Our legal team wants to know about data recovery options. Client data was corrupted."
+        },
+        {
+            "id": 25,
+            "timestamp": "2026-04-06T08:00:00Z",
+            "source": "twitter",
+            "sentiment": "negative",
+            "text": "Tech blogs are covering the PurpleMerit disaster. This is becoming a PR nightmare."
+        },
+        {
+            "id": 26,
+            "timestamp": "2026-04-06T11:30:00Z",
+            "source": "app_store",
+            "sentiment": "negative",
+            "text": "Rolling back to older version via APK. The official version is completely broken."
+        },
+        {
+            "id": 27,
+            "timestamp": "2026-04-06T14:00:00Z",
+            "source": "support",
+            "sentiment": "negative",
+            "text": "5th support ticket this week. No resolution. Considering legal action for data loss."
+        },
+        {
+            "id": 28,
+            "timestamp": "2026-04-07T09:00:00Z",
+            "source": "twitter",
+            "sentiment": "neutral",
+            "text": "PurpleMerit finally acknowledged the issues. Too little too late for many users."
+        },
+        {
+            "id": 29,
+            "timestamp": "2026-04-07T12:20:00Z",
+            "source": "in_app",
+            "sentiment": "negative",
+            "text": "Even after clearing all data, the app still crashes on launch. Completely dead."
+        },
+        {
+            "id": 30,
+            "timestamp": "2026-04-07T15:00:00Z",
+            "source": "support",
+            "sentiment": "negative",
+            "text": "We're an enterprise customer paying $50k/year. This outage is unacceptable."
+        },
+        {
+            "id": 31,
+            "timestamp": "2026-04-08T08:30:00Z",
+            "source": "twitter",
+            "sentiment": "negative",
+            "text": "Anyone know a good PurpleMerit alternative? I'm done waiting for a fix."
+        },
+        {
+            "id": 32,
+            "timestamp": "2026-04-08T11:00:00Z",
+            "source": "app_store",
+            "sentiment": "negative",
+            "text": "New reviews are all 1-star. PurpleMerit destroyed their reputation with this launch."
+        },
+        {
+            "id": 33,
+            "timestamp": "2026-04-08T14:15:00Z",
+            "source": "support",
+            "sentiment": "negative",
+            "text": "Cancel our subscription. We've migrated to Notion. Can't trust PurpleMerit anymore."
+        },
+        {
+            "id": 34,
+            "timestamp": "2026-04-09T07:45:00Z",
+            "source": "twitter",
+            "sentiment": "negative",
+            "text": "The PurpleMerit Smart Collections disaster is a case study in how NOT to do a product launch."
+        },
+        {
+            "id": 35,
+            "timestamp": "2026-04-09T10:30:00Z",
+            "source": "in_app",
+            "sentiment": "neutral",
+            "text": "I want to believe in this product but the quality has taken a nosedive."
+        },
+        {
+            "id": 36,
+            "timestamp": "2026-04-09T13:00:00Z",
+            "source": "support",
+            "sentiment": "negative",
+            "text": "Batch export is failing too now. The entire backend seems to be collapsing."
+        },
+        {
+            "id": 37,
+            "timestamp": "2026-04-10T08:00:00Z",
+            "source": "twitter",
+            "sentiment": "negative",
+            "text": "Day 10 of broken PurpleMerit. Still no fix. This is the longest outage I've ever seen."
+        },
+        {
+            "id": 38,
+            "timestamp": "2026-04-10T10:20:00Z",
+            "source": "support",
+            "sentiment": "negative",
+            "text": "Why hasn't this been rolled back yet? Every day it stays up is causing more damage."
+        },
+        {
+            "id": 39,
+            "timestamp": "2026-04-10T12:00:00Z",
+            "source": "app_store",
+            "sentiment": "negative",
+            "text": "Rating now at 1.8 stars. Congrats PurpleMerit, you've killed your own product."
+        },
+        {
+            "id": 40,
+            "timestamp": "2026-04-10T14:30:00Z",
+            "source": "support",
+            "sentiment": "negative",
+            "text": "Formal complaint filed. We need a post-mortem and a plan for data recovery."
+        }
+    ]
+}

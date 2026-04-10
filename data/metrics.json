@@ -1,0 +1,158 @@
+{
+  "metrics": [
+    {
+      "date": "2026-03-28",
+      "signup_conversion": 13.2,
+      "dau": 52100,
+      "d1_retention": 44.8,
+      "d7_retention": 30.1,
+      "crash_rate": 0.5,
+      "api_latency_p95_ms": 195,
+      "payment_success_rate": 99.5,
+      "support_tickets": 62
+    },
+    {
+      "date": "2026-03-29",
+      "signup_conversion": 13.5,
+      "dau": 52800,
+      "d1_retention": 45.2,
+      "d7_retention": 30.5,
+      "crash_rate": 0.4,
+      "api_latency_p95_ms": 190,
+      "payment_success_rate": 99.6,
+      "support_tickets": 58
+    },
+    {
+      "date": "2026-03-30",
+      "signup_conversion": 13.1,
+      "dau": 53200,
+      "d1_retention": 44.5,
+      "d7_retention": 29.8,
+      "crash_rate": 0.6,
+      "api_latency_p95_ms": 200,
+      "payment_success_rate": 99.4,
+      "support_tickets": 65
+    },
+    {
+      "date": "2026-03-31",
+      "signup_conversion": 12.8,
+      "dau": 52500,
+      "d1_retention": 43.9,
+      "d7_retention": 29.2,
+      "crash_rate": 0.9,
+      "api_latency_p95_ms": 250,
+      "payment_success_rate": 99.3,
+      "support_tickets": 78
+    },
+    {
+      "date": "2026-04-01",
+      "signup_conversion": 11.5,
+      "dau": 50100,
+      "d1_retention": 39.8,
+      "d7_retention": 26.5,
+      "crash_rate": 2.8,
+      "api_latency_p95_ms": 480,
+      "payment_success_rate": 97.8,
+      "support_tickets": 145
+    },
+    {
+      "date": "2026-04-02",
+      "signup_conversion": 9.8,
+      "dau": 47200,
+      "d1_retention": 34.2,
+      "d7_retention": 22.1,
+      "crash_rate": 4.5,
+      "api_latency_p95_ms": 720,
+      "payment_success_rate": 96.1,
+      "support_tickets": 280
+    },
+    {
+      "date": "2026-04-03",
+      "signup_conversion": 8.2,
+      "dau": 44800,
+      "d1_retention": 30.5,
+      "d7_retention": 19.8,
+      "crash_rate": 5.8,
+      "api_latency_p95_ms": 950,
+      "payment_success_rate": 94.5,
+      "support_tickets": 410
+    },
+    {
+      "date": "2026-04-04",
+      "signup_conversion": 7.5,
+      "dau": 42100,
+      "d1_retention": 28.1,
+      "d7_retention": 18.0,
+      "crash_rate": 6.2,
+      "api_latency_p95_ms": 1100,
+      "payment_success_rate": 93.2,
+      "support_tickets": 520
+    },
+    {
+      "date": "2026-04-05",
+      "signup_conversion": 7.1,
+      "dau": 40500,
+      "d1_retention": 26.5,
+      "d7_retention": 16.8,
+      "crash_rate": 6.8,
+      "api_latency_p95_ms": 1250,
+      "payment_success_rate": 92.0,
+      "support_tickets": 610
+    },
+    {
+      "date": "2026-04-06",
+      "signup_conversion": 6.8,
+      "dau": 39200,
+      "d1_retention": 25.0,
+      "d7_retention": 15.5,
+      "crash_rate": 7.1,
+      "api_latency_p95_ms": 1380,
+      "payment_success_rate": 91.5,
+      "support_tickets": 680
+    },
+    {
+      "date": "2026-04-07",
+      "signup_conversion": 6.5,
+      "dau": 38000,
+      "d1_retention": 24.2,
+      "d7_retention": 14.8,
+      "crash_rate": 7.5,
+      "api_latency_p95_ms": 1420,
+      "payment_success_rate": 90.8,
+      "support_tickets": 730
+    },
+    {
+      "date": "2026-04-08",
+      "signup_conversion": 6.2,
+      "dau": 37100,
+      "d1_retention": 23.5,
+      "d7_retention": 14.2,
+      "crash_rate": 7.8,
+      "api_latency_p95_ms": 1500,
+      "payment_success_rate": 90.2,
+      "support_tickets": 785
+    },
+    {
+      "date": "2026-04-09",
+      "signup_conversion": 6.0,
+      "dau": 36500,
+      "d1_retention": 22.8,
+      "d7_retention": 13.5,
+      "crash_rate": 8.0,
+      "api_latency_p95_ms": 1550,
+      "payment_success_rate": 89.8,
+      "support_tickets": 830
+    },
+    {
+      "date": "2026-04-10",
+      "signup_conversion": 5.8,
+      "dau": 35800,
+      "d1_retention": 22.0,
+      "d7_retention": 13.0,
+      "crash_rate": 8.2,
+      "api_latency_p95_ms": 1600,
+      "payment_success_rate": 89.5,
+      "support_tickets": 870
+    }
+  ]
+}

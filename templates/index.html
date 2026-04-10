@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PurpleMerit War Room — Launch Decision Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <div>
+                    <h1>PurpleMerit War Room</h1>
+                    <p class="subtitle">Smart Collections — Launch Decision Dashboard</p>
+                </div>
+            </div>
+            <button id="runBtn" class="run-btn" onclick="runAnalysis()">
+                <span class="btn-icon">🚀</span> Run War Room Analysis
+            </button>
+        </div>
+    </header>
+
+    <!-- Status Banner -->
+    <div id="statusBanner" class="status-banner hidden">
+        <div class="status-content">
+            <div class="spinner" id="spinner"></div>
+            <span id="statusText">Initializing...</span>
+        </div>
+        <div id="progressLog" class="progress-log"></div>
+    </div>
+
+    <!-- Decision Card -->
+    {% if result %}
+    <section class="decision-section" id="decisionSection">
+        <div class="decision-card 
+            {% if result.decision == 'Proceed' %}decision-proceed
+            {% elif result.decision == 'Pause' %}decision-pause
+            {% else %}decision-rollback{% endif %}">
+            <div class="decision-header">
+                <span class="decision-label">FINAL DECISION</span>
+                <h2 class="decision-value">{{ result.decision | upper }}</h2>
+                {% if result.confidence_score %}
+                <div class="confidence-bar">
+                    <div class="confidence-fill" style="width: {{ (result.confidence_score * 100) | int }}%">
+                        {{ (result.confidence_score * 100) | int }}% Confidence
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            {% if result.rationale %}
+            <div class="decision-body">
+                {% if result.rationale.key_drivers %}
+                <div class="drivers">
+                    <h4>Key Drivers</h4>
+                    <ul>
+                    {% for driver in result.rationale.key_drivers %}
+                        <li>{{ driver }}</li>
+                    {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+                {% if result.rationale.feedback_summary %}
+                <div class="feedback-summary">
+                    <h4>Feedback Summary</h4>
+                    <p>{{ result.rationale.feedback_summary }}</p>
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Action Plan & Risk Register -->
+        <div class="panels-row">
+            {% if result.action_plan %}
+            <div class="panel">
+                <h3 class="panel-title">📋 Action Plan</h3>
+                {% if result.action_plan.next_24h %}
+                <div class="timeframe">
+                    <span class="timeframe-badge">Next 24h</span>
+                    {% for item in result.action_plan.next_24h %}
+                    <div class="action-item">
+                        <span class="action-text">{{ item.action }}</span>
+                        <span class="action-owner">{{ item.owner }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% if result.action_plan.next_48h %}
+                <div class="timeframe">
+                    <span class="timeframe-badge badge-48h">Next 48h</span>
+                    {% for item in result.action_plan.next_48h %}
+                    <div class="action-item">
+                        <span class="action-text">{{ item.action }}</span>
+                        <span class="action-owner">{{ item.owner }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            {% if result.risk_register %}
+            <div class="panel">
+                <h3 class="panel-title">⚠️ Risk Register</h3>
+                {% for risk in result.risk_register %}
+                <div class="risk-item">
+                    <div class="risk-header">
+                        <span class="severity-badge 
+                            {% if risk.severity == 'Critical' %}severity-critical
+                            {% elif risk.severity == 'High' %}severity-high
+                            {% elif risk.severity == 'Medium' %}severity-medium
+                            {% else %}severity-low{% endif %}">
+                            {{ risk.severity }}
+                        </span>
+                        {% if risk.likelihood %}
+                        <span class="likelihood">{{ risk.likelihood }} likelihood</span>
+                        {% endif %}
+                    </div>
+                    <p class="risk-desc">{{ risk.risk or risk.description }}</p>
+                    {% if risk.mitigation %}
+                    <p class="risk-mitigation">💡 {{ risk.mitigation }}</p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Communication Plan -->
+        {% if result.communication_plan %}
+        <div class="panels-row">
+            <div class="panel full-width">
+                <h3 class="panel-title">📢 Communication Plan</h3>
+                <div class="comms-grid">
+                    <div class="comms-block">
+                        <h4>🏢 Internal</h4>
+                        <p>{{ result.communication_plan.internal }}</p>
+                    </div>
+                    <div class="comms-block">
+                        <h4>🌐 External</h4>
+                        <p>{{ result.communication_plan.external }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </section>
+    {% endif %}
+
+    <main class="dashboard">
+        <!-- Metrics Section -->
+        <section class="section">
+            <h2 class="section-title">📊 Launch Metrics (14-Day Window)</h2>
+            <div class="metrics-grid">
+                {% set metric_names = [
+                    ('signup_conversion', 'Signup Conversion', '%', '📈', false),
+                    ('dau', 'DAU', '', '👥', true),
+                    ('d1_retention', 'D1 Retention', '%', '🔄', false),
+                    ('d7_retention', 'D7 Retention', '%', '📅', false),
+                    ('crash_rate', 'Crash Rate', '%', '💥', false),
+                    ('api_latency_p95_ms', 'API Latency (p95)', 'ms', '⚡', false),
+                    ('payment_success_rate', 'Payment Success', '%', '💳', false),
+                    ('support_tickets', 'Support Tickets', '', '🎫', false)
+                ] %}
+                {% for key, name, unit, icon, is_large in metric_names %}
+                {% set first_val = metrics[0][key] %}
+                {% set last_val = metrics[-1][key] %}
+                {% set change = last_val - first_val %}
+                {% set pct = ((change / first_val) * 100) | round(1) if first_val != 0 else 0 %}
+                <div class="metric-card {% if key in ['crash_rate', 'api_latency_p95_ms', 'support_tickets'] and change > 0 %}metric-warning{% elif key in ['crash_rate', 'api_latency_p95_ms', 'support_tickets'] and change <= 0 %}metric-good{% elif change < 0 and key not in ['crash_rate', 'api_latency_p95_ms', 'support_tickets'] %}metric-warning{% else %}metric-good{% endif %}">
+                    <div class="metric-header">
+                        <span class="metric-icon">{{ icon }}</span>
+                        <span class="metric-name">{{ name }}</span>
+                    </div>
+                    <div class="metric-value">
+                        {% if is_large %}{{ "{:,.0f}".format(last_val) }}{% else %}{{ last_val }}{% endif %}{{ unit }}
+                    </div>
+                    <div class="metric-change {% if (key in ['crash_rate', 'api_latency_p95_ms', 'support_tickets'] and change > 0) or (key not in ['crash_rate', 'api_latency_p95_ms', 'support_tickets'] and change < 0) %}change-bad{% else %}change-good{% endif %}">
+                        {{ '+' if change > 0 else '' }}{{ pct }}% vs Day 1
+                    </div>
+                    <div class="sparkline">
+                        {% set vals = [] %}
+                        {% for m in metrics %}{% if vals.append(m[key]) %}{% endif %}{% endfor %}
+                        {% set min_v = vals | min %}
+                        {% set max_v = vals | max %}
+                        {% set range_v = max_v - min_v if max_v != min_v else 1 %}
+                        <svg viewBox="0 0 140 30" preserveAspectRatio="none">
+                            <polyline fill="none" stroke="currentColor" stroke-width="1.5"
+                                points="{% for v in vals %}{{ (loop.index0 * 140 / (vals|length - 1)) | round(1) }},{{ (30 - ((v - min_v) / range_v * 28 + 1)) | round(1) }} {% endfor %}" />
+                        </svg>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- User Feedback Section -->
+        <section class="section">
+            <h2 class="section-title">💬 User Feedback ({{ feedback | length }} entries)</h2>
+            <div class="feedback-stats">
+                {% set pos = feedback | selectattr('sentiment', 'equalto', 'positive') | list | length %}
+                {% set neu = feedback | selectattr('sentiment', 'equalto', 'neutral') | list | length %}
+                {% set neg = feedback | selectattr('sentiment', 'equalto', 'negative') | list | length %}
+                <div class="stat-pill stat-positive">👍 {{ pos }} Positive ({{ ((pos / feedback|length) * 100) | round(0) | int }}%)</div>
+                <div class="stat-pill stat-neutral">😐 {{ neu }} Neutral ({{ ((neu / feedback|length) * 100) | round(0) | int }}%)</div>
+                <div class="stat-pill stat-negative">👎 {{ neg }} Negative ({{ ((neg / feedback|length) * 100) | round(0) | int }}%)</div>
+            </div>
+            <div class="feedback-grid">
+                {% for fb in feedback %}
+                <div class="feedback-card feedback-{{ fb.sentiment }}">
+                    <div class="fb-header">
+                        <span class="fb-source">{{ fb.source }}</span>
+                        <span class="fb-sentiment">
+                            {% if fb.sentiment == 'positive' %}👍{% elif fb.sentiment == 'neutral' %}😐{% else %}👎{% endif %}
+                        </span>
+                    </div>
+                    <p class="fb-text">"{{ fb.text }}"</p>
+                    <span class="fb-date">{{ fb.timestamp[:10] }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Trace Log Section -->
+        {% if trace %}
+        <section class="section">
+            <h2 class="section-title">🔍 Agent Trace Log ({{ trace | length }} steps)</h2>
+            <div class="trace-container">
+                {% for entry in trace %}
+                <div class="trace-entry trace-{{ entry.type | lower | replace('_', '-') }}">
+                    <div class="trace-step">{{ entry.step }}</div>
+                    <div class="trace-body">
+                        <div class="trace-header">
+                            <span class="trace-type-badge">{{ entry.type }}</span>
+                            {% if entry.agent %}<span class="trace-agent">{{ entry.agent }}</span>{% endif %}
+                            {% if entry.event %}<span class="trace-event">{{ entry.event }}</span>{% endif %}
+                            {% if entry.tool %}<span class="trace-tool">🔧 {{ entry.tool }}</span>{% endif %}
+                        </div>
+                        {% if entry.details %}<p class="trace-details">{{ entry.details }}</p>{% endif %}
+                        {% if entry.result_summary %}<p class="trace-details trace-result">{{ entry.result_summary[:150] }}{% if entry.result_summary | length > 150 %}...{% endif %}</p>{% endif %}
+                        {% if entry.response_summary and entry.type == 'LLM_CALL' %}<p class="trace-details trace-llm">{{ entry.response_summary[:150] }}{% if entry.response_summary | length > 150 %}...{% endif %}</p>{% endif %}
+                    </div>
+                    <span class="trace-time">{{ entry.timestamp[11:19] }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+    </main>
+
+    <footer class="footer">
+        <p>PurpleMerit War Room • Multi-Agent Launch Decision System • Powered by Llama 3 (Ollama)</p>
+    </footer>
+
+    <script>
+        async function runAnalysis() {
+            const btn = document.getElementById('runBtn');
+            const banner = document.getElementById('statusBanner');
+            const statusText = document.getElementById('statusText');
+            const spinner = document.getElementById('spinner');
+            const progressLog = document.getElementById('progressLog');
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="btn-icon">⏳</span> Running...';
+            banner.classList.remove('hidden');
+            statusText.textContent = 'Starting War Room session...';
+
+            try {
+                await fetch('/run', { method: 'POST' });
+
+                const poll = setInterval(async () => {
+                    const res = await fetch('/status');
+                    const data = await res.json();
+
+                    statusText.textContent = data.progress[data.progress.length - 1] || 'Processing...';
+                    progressLog.innerHTML = data.progress.map(p => `<div class="progress-item">${p}</div>`).join('');
+
+                    if (data.status === 'complete') {
+                        clearInterval(poll);
+                        spinner.style.display = 'none';
+                        btn.innerHTML = '<span class="btn-icon">✅</span> Complete! Reloading...';
+                        setTimeout(() => window.location.reload(), 1500);
+                    } else if (data.status === 'error') {
+                        clearInterval(poll);
+                        spinner.style.display = 'none';
+                        statusText.textContent = `Error: ${data.error}`;
+                        btn.innerHTML = '<span class="btn-icon">🚀</span> Retry Analysis';
+                        btn.disabled = false;
+                    }
+                }, 2000);
+            } catch (err) {
+                statusText.textContent = `Network error: ${err.message}`;
+                btn.disabled = false;
+                btn.innerHTML = '<span class="btn-icon">🚀</span> Run War Room Analysis';
+            }
+        }
+    </script>
+</body>
+</html>
